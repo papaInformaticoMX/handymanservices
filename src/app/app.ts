@@ -1,4 +1,5 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, afterNextRender, computed, signal } from '@angular/core';
+import { initGtm, trackEvent } from './gtm';
 
 type Lang = 'en' | 'es';
 
@@ -110,12 +111,42 @@ export class App {
 
   constructor() {
     this.applyLang(this.lang());
+    initGtm();
+    trackEvent('page_view', { lang: this.lang() });
+
+    afterNextRender(() => this.observeSections());
   }
 
   protected setLang(lang: Lang) {
     this.lang.set(lang);
     localStorage.setItem('lang', lang);
     this.applyLang(lang);
+    trackEvent('language_switch', { lang });
+  }
+
+  protected trackWhatsApp(location: string) {
+    trackEvent('whatsapp_click', { location, lang: this.lang() });
+  }
+
+  /** Reports which sections visitors actually look at. */
+  private observeSections() {
+    const seen = new Set<string>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const id = entry.target.id;
+          if (entry.isIntersecting && id && !seen.has(id)) {
+            seen.add(id);
+            trackEvent('section_view', { section: id, lang: this.lang() });
+          }
+        }
+      },
+      { threshold: 0.4 },
+    );
+    for (const id of ['gallery', 'services', 'schedule', 'contact']) {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    }
   }
 
   private applyLang(lang: Lang) {
