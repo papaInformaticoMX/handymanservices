@@ -1,0 +1,123 @@
+<div class="snow" aria-hidden="true">
+  @for (flake of [1,2,3,4,5,6,7,8,9,10,11,12]; track flake) {
+    <span class="flake" [style.left.%]="(flake * 8.3) % 100" [style.animation-delay.s]="-(flake * 1.7)" [style.animation-duration.s]="9 + (flake % 5) * 2">❄</span>
+  }
+</div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark">🎄</span>
+      <span class="brand-name">{{ t().brand }}</span>
+    </a>
+    <nav class="nav">
+      <a href="#gallery">{{ t().navGallery }}</a>
+      <a href="#services">{{ t().navServices }}</a>
+      <a href="#schedule">{{ t().navSchedule }}</a>
+      <a href="#contact">{{ t().navContact }}</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" [class.active]="lang() === 'en'" (click)="setLang('en')">EN</button>
+      <button type="button" [class.active]="lang() === 'es'" (click)="setLang('es')">ES</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <p class="badge">📍 {{ t().badge }}</p>
+      <h1>{{ t().heroTitle }}</h1>
+      <p class="subtitle">{{ t().heroSubtitle }}</p>
+      <div class="hero-actions">
+        <a class="btn btn-whatsapp" [href]="whatsappUrl" target="_blank" rel="noopener" (click)="trackWhatsApp('hero')">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.219 1.36.188 1.877.114.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+          {{ t().heroCta }}
+        </a>
+      </div>
+      <p class="hero-note">💬 {{ t().heroNote }}</p>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery" class="section section-alt">
+    <div class="container">
+      <h2 class="section-title">{{ t().galleryTitle }}</h2>
+      <div class="gallery">
+        <div class="shot"><img src="img/home1.jpg" alt="" loading="lazy"></div>
+        <div class="shot"><img src="img/home3.jpg" alt="" loading="lazy"></div>
+        <div class="shot"><img src="img/exterior.jpg" alt="" loading="lazy"></div>
+        <div class="shot"><img src="img/tree.jpg" alt="" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="section">
+    <div class="container">
+      <h2 class="section-title">{{ t().servicesTitle }}</h2>
+      <p class="section-subtitle">{{ t().servicesSubtitle }}</p>
+      <div class="grid">
+        @for (service of t().services; track service.title) {
+          <article class="card">
+            <span class="card-icon">{{ service.icon }}</span>
+            <h3>{{ service.title }}</h3>
+            <p>{{ service.description }}</p>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Schedule -->
+  <section id="schedule" class="section schedule-section">
+    <div class="container">
+      <h2 class="section-title light">{{ t().scheduleTitle }}</h2>
+      <p class="section-subtitle light">{{ t().scheduleIntro }}</p>
+      <div class="schedule-card">
+        <span class="schedule-icon">🗓️</span>
+        <span class="schedule-days">{{ t().scheduleDays }}</span>
+        <span class="schedule-hours">{{ t().scheduleHours }}</span>
+      </div>
+      <p class="schedule-note">{{ t().scheduleNote }}</p>
+    </div>
+  </section>
+
+  <!-- Steps -->
+  <section class="section steps-section">
+    <div class="container">
+      <h2 class="section-title">{{ t().stepsTitle }}</h2>
+      <div class="steps">
+        @for (step of t().steps; track step.title; let i = $index) {
+          <div class="step">
+            <span class="step-num">{{ i + 1 }}</span>
+            <span class="step-icon">{{ step.icon }}</span>
+            <h3>{{ step.title }}</h3>
+            <p>{{ step.text }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section contact-section">
+    <div class="container contact">
+      <h2 class="section-title light">{{ t().contactTitle }}</h2>
+      <p class="section-subtitle light">{{ t().contactSubtitle }}</p>
+      <a class="btn btn-whatsapp btn-lg" [href]="whatsappUrl" target="_blank" rel="noopener" (click)="trackWhatsApp('contact')">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.219 1.36.188 1.877.114.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+        {{ t().contactCta }}
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">{{ t().footer }}</div>
+</footer>
+
+<a class="fab-whatsapp" [href]="whatsappUrl" target="_blank" rel="noopener" aria-label="WhatsApp" (click)="trackWhatsApp('floating')">
+  <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.219 1.36.188 1.877.114.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+</a>
