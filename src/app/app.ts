@@ -82,9 +82,17 @@ const CONTENT = {
   },
 } as const;
 
-const WHATSAPP_URL =
-  'https://wa.me/525580120731?text=' +
-  encodeURIComponent('Hi! I’d like help leaving my home decorated for Christmas.');
+const WHATSAPP_PHONE = '525580120731';
+
+/** Opening message sent to WhatsApp, matching the language of the page. */
+const WHATSAPP_TEXT: Record<Lang, string> = {
+  en: 'Hi! I’d like help leaving my home decorated for Christmas.',
+  es: '¡Hola! Me gustaría que me ayudes a dejar mi hogar decorado para Navidad.',
+};
+
+function whatsappUrlFor(lang: Lang): string {
+  return `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(WHATSAPP_TEXT[lang])}`;
+}
 
 /** Language priority: ?lang= URL param → saved choice → browser language → English. */
 function detectInitialLang(): Lang {
@@ -107,7 +115,7 @@ function detectInitialLang(): Lang {
 export class App {
   protected readonly lang = signal<Lang>(detectInitialLang());
   protected readonly t = computed(() => CONTENT[this.lang()]);
-  protected readonly whatsappUrl = WHATSAPP_URL;
+  protected readonly whatsappUrl = computed(() => whatsappUrlFor(this.lang()));
 
   constructor() {
     this.applyLang(this.lang());
